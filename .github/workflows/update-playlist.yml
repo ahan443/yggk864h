@@ -29,7 +29,7 @@ jobs:
 
       - name: Fetch playlist
         env:
-          SOURCE_URL: ${{ inputs.source_url || vars.SOURCE_URL || 'https://raw.githubusercontent.com/srhady/toffee-bd/refs/heads/main/toffee_playlist.m3u' }}
+          SOURCE_URL: ${{ inputs.source_url || vars.SOURCE_URL }}
           OUTPUT_FILE: playlist.m3u
         run: node scripts/update-playlist.mjs
 
