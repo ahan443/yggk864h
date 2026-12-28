@@ -4,9 +4,18 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Optional one-time M3U playlist URL override"
+        required: false
+        type: string
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-m3u-playlist
+  cancel-in-progress: true
 
 jobs:
   update:
@@ -19,6 +28,9 @@ jobs:
           node-version: "22"
 
       - name: Fetch playlist
+        env:
+          SOURCE_URL: ${{ inputs.source_url || vars.SOURCE_URL || 'https://raw.githubusercontent.com/srhady/toffee-bd/refs/heads/main/toffee_playlist.m3u' }}
+          OUTPUT_FILE: playlist.m3u
         run: node scripts/update-playlist.mjs
 
       - name: Commit if changed
